@@ -148,6 +148,7 @@ footer a:hover{color:#9ec3ee}
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 24px}
 .steps3 div{background:var(--paper);padding:14px;text-align:center;font-weight:700;font-size:15px}.steps3 b{display:block;color:var(--gold);font-size:22px}
 @media(max-width:640px){.book .row,.steps3{grid-template-columns:1fr}.book{padding:18px}}
+.fbtns{display:flex;gap:10px;flex-wrap:wrap}.fbtns button{flex:1;min-width:160px}.fbtns button.wa{background:#1f9d55}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LegalService","name":"المستشارون القانونيون العرب للمحاماة ALAC","url":"https://alaclawfirm.com/book.html","telephone":["+201143321585","+201124501066","+201001717070","+201028411158"],"areaServed":["مصر","المملكة العربية السعودية"]}</script>
 <link rel="canonical" href="https://alaclawfirm.com/book.html">
@@ -175,13 +176,14 @@ footer a:hover{color:#9ec3ee}
 </header>
 <main class="band"><div class="wrap"><section class="book" aria-labelledby="bk">
 <h1 id="bk">احجز استشارة قانونية</h1>
-<p class="lead">اكتب بياناتك وتفاصيل موضوعك باختصار، وهتتبعت لنا رسالة واتساب جاهزة. فريق المكتب هيرد عليك لتأكيد الميعاد وطريقة الاستشارة وأتعابها.</p>
-<div class="steps3"><div><b>1</b>املأ البيانات</div><div><b>2</b>ابعت الرسالة على واتساب</div><div><b>3</b>نأكد معاك الميعاد</div></div>
+<p class="lead">اكتب بياناتك وتفاصيل موضوعك باختصار، وابعت طلبك لبريد المكتب أو على واتساب. فريق المكتب هيرد عليك لتأكيد الميعاد وطريقة الاستشارة وأتعابها.</p>
+<div class="steps3"><div><b>1</b>املأ البيانات</div><div><b>2</b>ابعت الطلب للمكتب أو على واتساب</div><div><b>3</b>نأكد معاك الميعاد</div></div>
 <form id="bookf" novalidate>
 <div class="row">
 <label>الاسم بالكامل<input id="f_name" autocomplete="name" required></label>
 <label>رقم الموبايل / واتساب<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
 </div>
+<label>البريد الإلكتروني (اختياري)<input id="f_email" type="email" autocomplete="email" dir="ltr"></label>
 <div class="row">
 <label>مكان الإقامة<select id="f_country"><option>مصر</option><option>المملكة العربية السعودية</option><option>الإمارات</option><option>الكويت</option><option>قطر</option><option>دولة أخرى</option></select></label>
 <label>نوع الاستشارة<select id="f_type"><option>الشركات والاستثمار وتأسيس الشركات</option><option>العقارات والعقود وصحة ونفاذ</option><option>القضايا الجنائية والاقتصادية</option><option>الأحوال الشخصية (طلاق، نفقة، حضانة، ميراث)</option><option>العمال والتعويضات</option><option>الضرائب والتسويات الضريبية</option><option>العلامات التجارية والملكية الفكرية</option><option>المناجم والمحاجر وشركات المقاولات</option><option>البنوك وتسويات القروض</option><option>أخرى</option></select></label>
@@ -200,22 +202,31 @@ footer a:hover{color:#9ec3ee}
 </div>
 <label>اكتب موضوعك باختصار<textarea id="f_msg" placeholder="مثال: اشتريت شقة بعقد ابتدائي والبائع اتوفى، وعايز أعرف أسجلها إزاي."></textarea></label>
 <p class="err" id="f_err" role="alert"></p>
-<button type="submit">ابعت طلب الحجز على واتساب</button>
-<p class="hint">بياناتك بتتبعت مباشرة لواتساب المكتب، ومش بتتحفظ على الموقع. ولو تحب تكلمنا على طول: واتساب <a href="https://wa.me/201143321585">01143321585</a> — تليفون <a href="tel:+201124501066">01124501066</a> – <a href="tel:+201001717070">01001717070</a> – <a href="tel:+201028411158">01028411158</a></p>
+<div class="fbtns"><button type="submit" data-via="mail">إرسال طلب الحجز للمكتب</button><button type="submit" data-via="wa" class="wa">إرسال على واتساب</button></div>
+<p id="f_ok" role="status" style="font-weight:700;color:#1f9d55"></p>
+<p class="hint">بياناتك بتتبعت مباشرة لبريد المكتب أو واتساب المكتب، ومش بتتحفظ على الموقع. ولو تحب تكلمنا على طول: واتساب <a href="https://wa.me/201143321585">01143321585</a> — تليفون <a href="tel:+201124501066">01124501066</a> – <a href="tel:+201001717070">01001717070</a> – <a href="tel:+201028411158">01028411158</a></p>
 </form>
 </section></div></main>
 <script>
 (function(){
 var f=document.getElementById('bookf'),d=document.getElementById('f_date'),err=document.getElementById('f_err');
 var t=new Date();t.setDate(t.getDate()+1);d.min=t.toISOString().slice(0,10);
+var via='mail';
+f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.getAttribute('data-via')})});
+var ok=document.getElementById('f_ok');
 f.addEventListener('submit',function(e){
-e.preventDefault();err.textContent='';
-var n=document.getElementById('f_name').value.trim(),p=document.getElementById('f_phone').value.trim();
+e.preventDefault();err.textContent='';ok.textContent='';
+var n=document.getElementById('f_name').value.trim(),p=document.getElementById('f_phone').value.trim(),em=document.getElementById('f_email').value.trim();
 if(!n||!p){err.textContent='من فضلك اكتب الاسم ورقم الموبايل.';return;}
 if(d.value){var day=new Date(d.value+'T12:00:00').getDay();if(day===4||day===5){err.textContent='يوم الخميس والجمعة إجازة، من فضلك اختار يوم تاني.';return;}}
 var m=(document.querySelector('input[name=mode]:checked')||{}).value||'';
-var lines=['طلب حجز استشارة قانونية من الموقع','الاسم: '+n,'الموبايل: '+p,'مكان الإقامة: '+document.getElementById('f_country').value,'نوع الاستشارة: '+document.getElementById('f_type').value,'طريقة الاستشارة: '+m,'اليوم: '+(d.value||'أي يوم مناسب'),'الوقت: '+document.getElementById('f_time').value,'الموضوع: '+(document.getElementById('f_msg').value.trim()||'—')];
-window.open('https://wa.me/201143321585?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+var data={'الاسم':n,'الموبايل':p,'البريد':em||'—','مكان الإقامة':document.getElementById('f_country').value,'نوع الاستشارة':document.getElementById('f_type').value,'طريقة الاستشارة':m,'اليوم':(d.value||'أي يوم مناسب'),'الوقت':document.getElementById('f_time').value,'الموضوع':(document.getElementById('f_msg').value.trim()||'—')};
+if(via==='wa'){var lines=['طلب حجز استشارة قانونية من الموقع'];for(var k in data)lines.push(k+': '+data[k]);window.open('https://wa.me/201143321585?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');return;}
+ok.textContent='جارٍ الإرسال…';
+data._subject='طلب حجز استشارة من الموقع – '+data['نوع الاستشارة'];data._template='table';data._captcha='false';if(em)data._replyto=em;
+fetch('https://formsubmit.co/ajax/alac.egypt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+.then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)==='false')throw 0;ok.textContent='تم إرسال طلبك بنجاح، وهنتواصل معاك لتأكيد الميعاد.';f.reset();})})
+.catch(function(){ok.textContent='';err.textContent='تعذّر الإرسال الآن، من فضلك ابعت طلبك على واتساب 01143321585.';});
 });
 })();
 </script>
