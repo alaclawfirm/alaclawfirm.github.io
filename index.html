@@ -85,7 +85,7 @@ nav.menu a:hover{color:var(--green)}
 .card .btn{margin-top:18px}
 /* team */
 .strip{background:var(--green);padding:26px max(5vw,16px)}
-.strip .wrap{display:flex;gap:14px 40px;flex-wrap:wrap;justify-content:center;color:#fff;font-weight:700;font-size:17px}
+.strip .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;color:#fff;font-weight:800;font-size:15.5px}.strip .wrap span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:62px;padding:8px 12px;border:1px solid #ffffff38;background:#ffffff0f;line-height:1.45;border-top:3px solid var(--gold)}@media(max-width:900px){.strip .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}.strip .wrap span:last-child:nth-child(odd){grid-column:1/-1}}
 .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:26px}
 .mem{border-top:4px solid var(--gold);padding-top:14px}
 .mem h3{color:var(--green);font-size:19px;font-weight:800}
