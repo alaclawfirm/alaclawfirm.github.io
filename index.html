@@ -355,7 +355,7 @@ const r=await fetch('https://formsubmit.co/ajax/alac.egypt@gmail.com',{method:'P
 const j=await r.json().catch(()=>({}));
 if(r.ok&&String(j.success)!=='false'){out.textContent='تم إرسال طلبك بنجاح، وسيتواصل معك أحد مستشارينا قريبًا.';f.reset();sel.selectedIndex=0}
 else throw 0;
-}catch(_){out.textContent='تعذّر الإرسال الآن، من فضلك أرسل طلبك على واتساب 01143321585.'}
+}catch(_){out.innerHTML='';out.append('تعذّر الإرسال بالبريد الآن، اضغط الزر لإرسال طلبك على واتساب: ');const a=document.createElement('a');a.href='https://wa.me/201143321585?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener';a.className='btn goldb';a.style.marginTop='8px';a.textContent='إرسال الطلب على واتساب';out.appendChild(a)}
 });
 }
 </script>

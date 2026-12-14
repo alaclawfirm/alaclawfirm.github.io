@@ -226,7 +226,7 @@ ok.textContent='جارٍ الإرسال…';
 data._subject='طلب حجز استشارة من الموقع – '+data['نوع الاستشارة'];data._template='table';data._captcha='false';if(em)data._replyto=em;
 fetch('https://formsubmit.co/ajax/alac.egypt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
 .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)==='false')throw 0;ok.textContent='تم إرسال طلبك بنجاح، وهنتواصل معاك لتأكيد الميعاد.';f.reset();})})
-.catch(function(){ok.textContent='';err.textContent='تعذّر الإرسال الآن، من فضلك ابعت طلبك على واتساب 01143321585.';});
+.catch(function(){ok.innerHTML='';var lines=['طلب حجز استشارة قانونية من الموقع'];for(var k in data)if(k.charAt(0)!=='_')lines.push(k+': '+data[k]);err.textContent='تعذّر الإرسال بالبريد الآن، اضغط الزر لإرسال طلبك على واتساب.';var a=document.createElement('a');a.href='https://wa.me/201143321585?text='+encodeURIComponent(lines.join('\n'));a.target='_blank';a.rel='noopener';a.textContent='إرسال الطلب على واتساب';a.style.cssText='display:inline-block;margin-top:8px;padding:12px 22px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none';ok.appendChild(a);});
 });
 })();
 </script>
