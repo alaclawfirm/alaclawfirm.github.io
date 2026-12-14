@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://alaclawfirm.com/hero-nile.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: formal, established Cairo chambers; calm, credible, a little ceremonial.
    IDEA: an engraved gold plaque on ivory stone — the temple of Ma'at as the firm's emblem.
@@ -78,9 +78,9 @@ nav.menu a:hover{color:var(--green)}
 .svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
 .svc{border:1px solid var(--line);border-top:4px solid var(--gold);background:var(--paper);padding:24px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;transition:background .2s}
 .svc:hover{background:#fff}a.svc{text-decoration:none;color:inherit}a.svc:hover{box-shadow:0 8px 24px #1c2c4420}
-.svc svg{width:58px;height:58px;color:var(--gold)}
-.svc h3{font-size:16.5px;color:var(--gold2);font-weight:800}
-.svc p{margin:0;font-size:14px;color:var(--mute);line-height:1.6}
+.svc .ib{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold) 0%,var(--green) 100%);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--goldl),0 10px 22px #14305a33;margin-bottom:6px;transition:transform .25s}.svc .ib svg{width:42px;height:42px}a.svc:hover .ib,.svc:hover .ib{transform:translateY(-3px) rotate(-4deg)}
+.svc h3{font-size:18px;color:var(--green);font-weight:900;letter-spacing:0}
+.svc p{margin:0;font-size:14.5px;color:var(--ink);font-weight:600;line-height:1.7}
 /* signature services */
 .sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
 .card{background:#fff;border-top:6px solid var(--gold);box-shadow:0 10px 30px #1c2c4414;padding:28px}
@@ -283,22 +283,7 @@ footer a.cl{display:flex;align-items:center;gap:9px}footer .ci{width:22px;height
 <script>
 {
 const P='fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
-const ic={
-merge:`<path ${P} d="M8 6v8a6 6 0 0 0 6 6h4M8 26v-4M20 17l4 3-4 3"/><circle ${P} cx="8" cy="4" r="2"/>`,
-doc:`<path ${P} d="M8 3h11l6 6v20H8zM19 3v6h6M12 15h9M12 19h9M12 23h6"/>`,
-scale:`<path ${P} d="M16 4v24M7 8h18M7 8l-4 9h8zM25 8l-4 9h8zM10 28h12"/>`,
-gavel:`<path ${P} d="M5 27h12M17 6l8 8M13 10l8 8M15 8l-6 6 4 4 6-6M10 17l-6 6"/>`,
-home:`<path ${P} d="M4 15 16 5l12 10v13h-8v-8h-8v8H4z"/>`,
-work:`<path ${P} d="M4 10h24v16H4zM12 10V6h8v4M4 17h24"/>`,
-tm:`<circle ${P} cx="16" cy="16" r="11"/><path ${P} d="M11 12h10M16 12v10"/>`,
-tax:`<path ${P} d="M8 3h16v26l-4-3-4 3-4-3-4 3zM12 10h8M12 15h8M12 20h5"/>`,
-mine:`<path ${P} d="M3 27l8-13 5 7 4-5 9 11zM20 4l5 5-8 8M17 6l4 4"/>`,
-crane:`<path ${P} d="M7 29V5h17M7 9l17-4M20 5v8M18 13h5v4h-5zM4 29h7"/>`,
-dept:`<path ${P} d="M4 28V12l12-7 12 7v16M11 28v-8h10v8M4 28h24"/>`,
-bank:`<path ${P} d="M4 12 16 5l12 7M6 12v12M11 12v12M21 12v12M26 12v12M3 27h26M3 24h26"/>`,
-estate:`<path ${P} d="M5 28V9l9-4v23M14 28V13l13 4v11M3 28h26M8 12h2M8 16h2M8 20h2M18 19h2M22 19h2M18 23h2M22 23h2"/>`,
-arb:`<path ${P} d="M6 26c6-2 14-2 20 0M10 22l6-16 6 16M12 16h8"/>`
-};
+const ic={"merge": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"20\" width=\"4.5\" height=\"8\" rx=\"1\" fill=\"#fff\"/><rect x=\"13.5\" y=\"15\" width=\"4.5\" height=\"13\" rx=\"1\" fill=\"#fff\"/><rect x=\"22\" y=\"10\" width=\"4.5\" height=\"18\" rx=\"1\" fill=\"#fff\"/><path d=\"M4 14l7-6 5 4 11-8M21 4h6v6\"/></g></svg></span>", "doc": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 28V5h13v23M19 12h7v16M3 28h26\" fill=\"#fff\" fill-opacity=\".3\"/><path d=\"M6 28V5h13v23M19 12h7v16M3 28h26\"/><rect x=\"9\" y=\"9\" width=\"3\" height=\"3\" fill=\"#fff\"/><rect x=\"13.5\" y=\"9\" width=\"3\" height=\"3\" fill=\"#fff\"/><rect x=\"9\" y=\"15\" width=\"3\" height=\"3\" fill=\"#fff\"/><rect x=\"13.5\" y=\"15\" width=\"3\" height=\"3\" fill=\"#fff\"/><rect x=\"11\" y=\"22\" width=\"4\" height=\"6\" fill=\"#fff\"/><rect x=\"21\" y=\"16\" width=\"3\" height=\"3\" fill=\"#fff\"/><rect x=\"21\" y=\"21\" width=\"3\" height=\"3\" fill=\"#fff\"/></g></svg></span>", "mine": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5h14l6 8-13 15L3 13z\" fill=\"#fff\" fill-opacity=\".3\"/><path d=\"M9 5h14l6 8-13 15L3 13zM3 13h26M12 5l-3 8 7 15 7-15-3-8M16 5v8\"/></g></svg></span>", "crane": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 28V4M4 28h10M9 4l-5 5M9 4h19M9 9h19M13 4l4 5 4-5 4 5M25 9v4\"/><rect x=\"21\" y=\"15\" width=\"8\" height=\"6\" rx=\"1\" fill=\"#fff\"/><path d=\"M9 14h0M9 19h0\"/></g></svg></span>", "tax": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 3h18v26l-4.5-3-4.5 3-4.5-3L7 29z\" fill=\"#fff\" fill-opacity=\".3\"/><path d=\"M7 3h18v26l-4.5-3-4.5 3-4.5-3L7 29zM20.5 9l-9 12\"/><circle cx=\"12\" cy=\"10.5\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"20\" cy=\"19.5\" r=\"2.2\" fill=\"#fff\"/></g></svg></span>", "bank": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12L16 4l13 8z\" fill=\"#fff\"/><path d=\"M3 12L16 4l13 8zM7 15v9M12.5 15v9M19.5 15v9M25 15v9\"/><rect x=\"3\" y=\"25\" width=\"26\" height=\"4\" rx=\"1\" fill=\"#fff\"/><circle cx=\"16\" cy=\"9\" r=\"1.4\" fill=\"#14305a\" stroke=\"none\"/></g></svg></span>", "estate": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 15L16 5l12 10\" /><path d=\"M7 13v15h18V13\" fill=\"#fff\" fill-opacity=\".3\"/><path d=\"M7 13v15h18V13\"/><circle cx=\"16\" cy=\"17\" r=\"3\" fill=\"#fff\"/><path d=\"M16 20v6M16 23.5h2.5\"/></g></svg></span>", "scale": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 4.5l7 7-4 4-7-7z\" fill=\"#fff\"/><path d=\"M11 4.5l7 7-4 4-7-7zM16 13.5l10 10\"/><rect x=\"4\" y=\"23.5\" width=\"13\" height=\"4.5\" rx=\"1\" fill=\"#fff\"/></g></svg></span>", "gavel": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z\" fill=\"#fff\" fill-opacity=\".3\"/><path d=\"M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7zM11 15.5l3.5 3.5 6.5-7\"/></g></svg></span>", "home": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9.5\" cy=\"8\" r=\"3.2\" fill=\"#fff\"/><circle cx=\"22.5\" cy=\"8\" r=\"3.2\" fill=\"#fff\"/><circle cx=\"16\" cy=\"16\" r=\"2.4\" fill=\"#fff\"/><path d=\"M3.5 26v-3.5a6 6 0 0 1 9.5-5M28.5 26v-3.5a6 6 0 0 0-9.5-5M11.5 28v-2.5a4.5 4.5 0 0 1 9 0V28\"/></g></svg></span>", "work": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21a11 11 0 0 1 22 0z\" fill=\"#fff\"/><path d=\"M13 10.5V7h6v3.5\" /><path d=\"M16 11v6M11 13.5l1.5 4M21 13.5l-1.5 4\" stroke=\"#14305a\" stroke-width=\"1.6\"/><rect x=\"2\" y=\"21\" width=\"28\" height=\"5\" rx=\"1.5\" fill=\"#fff\"/></g></svg></span>", "tm": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"16\" cy=\"16\" r=\"12.5\" fill=\"#fff\" fill-opacity=\".3\"/><circle cx=\"16\" cy=\"16\" r=\"12.5\"/><path d=\"M12 23V9h5a4 4 0 0 1 0 8h-5M16.5 17l5 6\" stroke-width=\"2.8\"/></g></svg></span>", "arb": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 5v22M9.5 27h13M6 9h20M6 9l-3.5 8M6 9l3.5 8M26 9l-3.5 8M26 9l3.5 8\"/><path d=\"M2.5 17h7a3.5 3.5 0 0 1-7 0zM22.5 17h7a3.5 3.5 0 0 1-7 0z\" fill=\"#fff\"/><circle cx=\"16\" cy=\"5\" r=\"2\" fill=\"#fff\"/></g></svg></span>", "dept": "<span class=\"ib\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"11.5\" y=\"3\" width=\"9\" height=\"7\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"2.5\" y=\"22\" width=\"9\" height=\"7\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"20.5\" y=\"22\" width=\"9\" height=\"7\" rx=\"1.2\" fill=\"#fff\"/><path d=\"M16 10v5.5M7 15.5h18M7 15.5V22M25 15.5V22\"/></g></svg></span>"};
 const svcs=[
 ['merge','Investment, mergers & acquisitions','Deal structuring, due diligence and drafting of merger and acquisition agreements.'],
 ['doc','Company formation','Incorporation of all types of companies, through to the start of operations.'],
@@ -324,7 +309,7 @@ const mems=[
 ['Counselor Sameh El-Leithy','Head of Civil Department','Attorney before the Court of Cassation – 23 years'],
 ['Counselor Hayam El-Galaly','Head of Real Estate Disputes & Legal Departments','20 years']
 ];
-document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc"><svg viewBox="0 0 32 32" aria-hidden="true">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc">${ic[s[0]]}<h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 document.getElementById('mems').innerHTML=mems.map(m=>`<div class="mem"><h3>${m[0]}</h3><div class="role">${m[1]}</div><p>${m[2]}</p></div>`).join('');
 const tk=document.getElementById('ticker');tk.insertAdjacentHTML('beforeend',tk.innerHTML.replace('<ul>','<ul aria-hidden="true">'));
 const sel=document.getElementById('s');
