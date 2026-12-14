@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتب محاماة في القاهرة | المستشارون القانونيون العرب للمحاماة ALAC – استشارات قانونية منذ 2003</title>
 <meta property="og:title" content="المستشارون القانونيون العرب للمحاماة ALAC – محامي واستشارات قانونية في القاهرة وأسيوط والبحيرة">
@@ -273,6 +274,7 @@ footer a.cl{display:flex;align-items:center;gap:9px}footer .ci{width:22px;height
 <label>نوع الخدمة<select id="s"></select></label>
 <label>موضوع الاستشارة<textarea id="m"></textarea></label>
 <div class="fbtns"><button class="btn green" type="submit" data-via="mail">إرسال الطلب للمكتب</button><button class="btn goldb" type="submit" data-via="wa">إرسال على واتساب</button></div>
+<input id="hp" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div id="out" role="status"></div>
 </form>
 </div>
@@ -330,6 +332,7 @@ let via='mail';
 f.querySelectorAll('button[data-via]').forEach(b=>b.addEventListener('click',()=>{via=b.dataset.via}));
 f.addEventListener('submit',async e=>{
 e.preventDefault();
+if(document.getElementById('hp').value){return}
 const n=document.getElementById('n').value.trim(),m=document.getElementById('m').value.trim(),ph=document.getElementById('ph').value.trim(),em=document.getElementById('em').value.trim();
 out.style.display='block';
 if(!n||!m){out.textContent='من فضلك اكتب الاسم وموضوع الاستشارة.';return}

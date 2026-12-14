@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Law Firm in Cairo, Egypt | Arab Legal Consultants (ALAC) – Company Formation, Investment &amp; Litigation</title>
 <meta name="description" content="Arab Legal Consultants (ALAC) is a Cairo law firm founded in 2003: company formation and foreign investment in Egypt, M&amp;A, mining and quarry companies, tax, banking, real estate, litigation and arbitration.">
@@ -261,6 +262,7 @@ footer a.cl{display:flex;align-items:center;gap:9px}footer .ci{width:22px;height
 <label>Service<select id="s"></select></label>
 <label>Your matter<textarea id="m"></textarea></label>
 <div class="fbtns"><button class="btn green" type="submit" data-via="mail">Send to our office</button><button class="btn goldb" type="submit" data-via="wa">Send on WhatsApp</button></div>
+<input id="hp" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div id="out" role="status"></div>
 </form>
 </div>
@@ -305,6 +307,7 @@ let via='mail';
 f.querySelectorAll('button[data-via]').forEach(b=>b.addEventListener('click',()=>{via=b.dataset.via}));
 f.addEventListener('submit',async e=>{
 e.preventDefault();
+if(document.getElementById('hp').value){return}
 const n=document.getElementById('n').value.trim(),m=document.getElementById('m').value.trim(),ph=document.getElementById('ph').value.trim(),em=document.getElementById('em').value.trim(),c=document.getElementById('c').value;
 out.style.display='block';
 if(!n||!m){out.textContent='Please enter your name and a short description of your matter.';return}
